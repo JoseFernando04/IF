@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Brico"; src: url("__FONTS__/BricolageGrotesque.ttf"); font-weight: 200 800; }
+@font-face { font-family: "Tight"; src: url("__FONTS__/InterTight.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("__FONTS__/JetBrainsMono.ttf"); }
+@font-face { font-family: "Serif"; src: url("__FONTS__/InstrumentSerif-Italic.ttf"); }
+/* Calendario de adviento: cuadrícula de 24 ventanitas; en cada línea «dia» la ventanita de ese día crece desde su
+   lugar en el calendario hasta llenar la pantalla, se abre en perspectiva y adentro está la sorpresa (mala, salvo la
+   última, dorada = la solución). Escenas: intro (por defecto en la primera línea), dia, cierre. */
+:root { --verde: #0a1410; --verde2: #13241c; --verde3: #1d362b; --oro: #f0c419; --marfil: #fefcf3; --gris: #9fb3a8; --kraft: #2a2014; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--verde); font-family: "Tight"; color: var(--marfil); }
+#fondo { position: absolute; inset: 0; }
+#nieve { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#nieve i { position: absolute; border-radius: 50%; background: var(--marfil); }
+#cab { position: absolute; left: 80px; right: 80px; top: 120px; z-index: 3; }
+#cab .k { font: 700 30px "Mono"; letter-spacing: 7px; color: var(--oro); }
+#cab .t { font: 800 132px/0.95 "Brico"; letter-spacing: -4px; margin-top: 26px; }
+#cab .t em, #cie em, .tit em { font: 400 1.12em/1 "Serif"; letter-spacing: 0; color: var(--oro); }
+#cab .s { font: 500 54px/1.15 "Tight"; margin-top: 26px; color: var(--gris); }
+#cab .s em { font-style: normal; color: var(--marfil); font-weight: 800; }
+#cal { position: absolute; left: 80px; top: 690px; width: 920px; height: 800px; z-index: 2; }
+.cel { position: absolute; width: 137px; height: 185px; border-radius: 14px; overflow: hidden; }
+.cel .f { position: absolute; inset: 0; background: var(--marfil); color: var(--verde); border-radius: 14px;
+  display: grid; place-items: center; font: 800 70px "Brico"; box-shadow: inset 0 0 0 4px #0a141022; }
+.cel .f:after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; margin-left: -5px; background: var(--oro); opacity: .9; }
+.cel .f b { position: relative; z-index: 2; background: var(--marfil); padding: 0 6px; }
+.cel.oro .f { background: var(--oro); } .cel.oro .f b { background: var(--oro); }
+.cel.oro .f:after { background: var(--verde3); }
+.cel .in { position: absolute; inset: 0; background: var(--kraft); display: grid; place-items: center; font-size: 62px; }
+.cel.abierta .f { display: none; }
+#pie { position: absolute; left: 80px; right: 80px; top: 1560px; z-index: 3; font: 600 44px/1.2 "Tight"; color: var(--gris); text-align: center; }
+#pie em { font: 400 1.2em/1 "Serif"; color: var(--oro); }
+/* La ventanita grande */
+#escena { position: absolute; inset: 0; z-index: 6; perspective: 2600px; }
+#caja { position: absolute; left: 90px; top: 380px; width: 900px; height: 1215px; transform-origin: 0 0; }
+#interior { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; background: var(--kraft); box-shadow: inset 0 0 0 8px #00000055, 0 30px 80px #0009; }
+#interior.oro { background: radial-gradient(ellipse at 50% 30%, #fff3b8, var(--oro) 55%, #c79b0c); color: var(--verde); }
+#puerta { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
+#puerta .cara { position: absolute; inset: 0; border-radius: 34px; backface-visibility: hidden; }
+#puerta .frente { background: var(--marfil); color: var(--verde); box-shadow: inset 0 0 0 10px #0a141018, 0 30px 80px #0008; }
+#puerta.oro .frente { background: var(--oro); }
+#puerta .frente:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 64px; margin-left: -32px; background: var(--oro); }
+#puerta.oro .frente:before { background: var(--verde3); }
+#puerta .frente:after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 64px; margin-top: -32px; background: var(--oro); }
+#puerta.oro .frente:after { background: var(--verde3); }
+#puerta .num { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; border-radius: 50%;
+  background: var(--marfil); z-index: 2; display: grid; place-items: center; box-shadow: 0 0 0 14px #0a141014; }
+#puerta.oro .num { background: var(--oro); }
+#puerta .num b { font: 800 250px/1 "Brico"; letter-spacing: -8px; }
+#puerta .num small { position: absolute; top: 58px; font: 700 30px "Mono"; letter-spacing: 8px; }
+#puerta .dorso { transform: rotateY(180deg); background: #d9cfb4; box-shadow: inset 0 0 0 10px #00000022; }
+#puerta .perilla { position: absolute; right: 50px; top: 50%; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; background: var(--verde3); z-index: 3; }
+/* Contenido de adentro */
+#dentro { position: absolute; inset: 0; padding: 80px 70px; box-sizing: border-box; }
+#dentro .dia { font: 700 30px "Mono"; letter-spacing: 7px; color: var(--oro); }
+#interior.oro #dentro .dia { color: var(--verde3); }
+#dentro .emo { font-size: 190px; line-height: 1; margin-top: 30px; }
+#dentro .tit { font: 800 96px/0.98 "Brico"; letter-spacing: -3px; margin-top: 34px; }
+#interior.oro .tit em { color: var(--verde3); }
+#dentro .sub { font: 500 46px/1.2 "Tight"; margin-top: 24px; color: var(--gris); }
+#interior.oro .sub { color: #3b3a1e; }
+.bur { position: absolute; left: 70px; max-width: 640px; padding: 26px 34px; border-radius: 34px 34px 34px 8px; background: var(--marfil); color: var(--verde);
+  font: 600 42px/1.2 "Tight"; box-shadow: 0 10px 0 #0004; }
+.bur small { display: block; text-align: right; font: 500 26px "Mono"; color: #7b7f77; margin-top: 8px; }
+.bur.der { left: auto; right: 70px; border-radius: 34px 34px 8px 34px; background: #dcf5c8; }
+.ck { position: absolute; left: 70px; right: 70px; height: 112px; border-radius: 26px; background: var(--verde); color: var(--marfil);
+  display: flex; align-items: center; gap: 28px; padding: 0 34px; font: 700 48px "Tight"; box-shadow: 0 10px 0 #0a141033; }
+.ck i { font-style: normal; width: 64px; height: 64px; border-radius: 50%; background: var(--oro); color: var(--verde); display: grid; place-items: center; font: 800 40px "Tight"; }
+#sello { position: absolute; left: 50%; bottom: 100px; z-index: 5; padding: 22px 40px; border: 8px solid #e24a3b; color: #e24a3b; border-radius: 18px;
+  font: 800 64px/1 "Brico"; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; background: #2a2014cc; }
+/* Cierre */
+#cie { position: absolute; left: 80px; right: 80px; top: 0; bottom: 0; z-index: 8; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+#cie .f { font: 800 120px/0.98 "Brico"; letter-spacing: -4px; }
+#cie .wa { margin-top: 70px; padding: 28px 50px; border-radius: 999px; background: var(--oro); color: var(--verde); font: 800 54px "Brico"; }
+#cie .p { margin-top: 40px; font: 500 40px "Tight"; color: var(--gris); }
+#cie img { width: 220px; margin-top: 80px; }
+</style></head>
+<body>
+<div id="fondo"></div>
+<div id="nieve"></div>
+<div id="cab"><div class="k"></div><div class="t"></div><div class="s"></div></div>
+<div id="cal"></div>
+<div id="pie"></div>
+<div id="escena"><div id="caja">
+  <div id="interior"><div id="dentro"></div><div id="sello"></div></div>
+  <div id="puerta"><div class="cara frente"><div class="num"><small>DÍA</small><b></b></div><div class="perilla"></div></div><div class="cara dorso"></div></div>
+</div></div>
+<div id="cie"><div class="f"></div><div class="wa"></div><div class="p"></div><img src="__LOGO__"></div>
+<script type="module">
+import { fondo } from "__SHARED__/fondos.js";
+const R = __DATOS__;
+window.__ready = false;
+const L = R.lineas, $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const eb = (x) => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const em = (s) => (s || "").replace(/\s*\/\s*/g, "<br>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const fondoP = fondo($("fondo"), "malla", { colors: ["#0a1410", "#13241c", "#1d362b", "#0a1410"], distortion: 0.7, swirl: 0.2, grainOverlay: 0.25 });
+
+// Nieve determinista (semilla fija)
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const copos = Array.from({ length: 70 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 3 + rnd() * 7, v: 40 + rnd() * 70, o: 0.15 + rnd() * 0.45, w: rnd() * 6 }));
+copos.forEach((c) => { const i = document.createElement("i"); i.style.width = i.style.height = c.r * 2 + "px"; i.style.opacity = c.o; c.el = i; $("nieve").appendChild(i); });
+
+// Calendario: 24 ventanitas en orden mezclado
+const ORDEN = R.orden || [7, 15, 2, 20, 11, 4, 18, 1, 23, 9, 13, 6, 3, 21, 16, 10, 24, 5, 12, 19, 8, 14, 22, 17];
+const CW = 137, CH = 185, GX = 19.6, GY = 20;
+const celdas = {};
+ORDEN.forEach((n, k) => {
+  const c = document.createElement("div"); c.className = "cel" + (n === 24 ? " oro" : "");
+  const x = (k % 6) * (CW + GX), y = Math.floor(k / 6) * (CH + GY);
+  c.style.left = x + "px"; c.style.top = y + "px";
+  c.innerHTML = `<div class="in"></div><div class="f"><b>${n}</b></div>`;
+  $("cal").appendChild(c); celdas[n] = { el: c, x, y };
+});
+const dias = L.filter((l) => l.escena === "dia");
+$("cab").querySelector(".k").textContent = R.etiqueta || "DICIEMBRE";
+$("cab").querySelector(".t").innerHTML = em(R.titulo_intro);
+$("cab").querySelector(".s").innerHTML = em(R.sub_intro);
+$("pie").innerHTML = em(R.pie);
+$("cie").querySelector(".wa").textContent = "WhatsApp " + R.whatsapp;
+$("cie").querySelector(".p").innerHTML = em(R.cierre_sub || "");
+
+const lineaEn = (t) => { let k = 0; L.forEach((l, i) => { if (t >= l.inicio - 0.05) k = i; }); return k; };
+const CAJA = { x: 90, y: 380, w: 900, h: 1215 };
+let armado = -1;
+function armarDia(l) {
+  const oro = !!l.oro;
+  $("interior").className = oro ? "oro" : ""; $("puerta").className = oro ? "oro" : "";
+  $("puerta").querySelector(".num b").textContent = l.dia;
+  let h = `<div class="dia">DÍA ${l.dia}</div><div class="emo">${l.emoji || ""}</div><div class="tit">${em(l.titular)}</div>`;
+  if (l.sub) h += `<div class="sub">${em(l.sub)}</div>`;
+  (l.burbujas || []).forEach((b, k) => { h += `<div class="bur${b.lado === "der" ? " der" : ""}" data-k="${k}" style="top:${b.y}px">${em(b.texto)}${b.hora ? `<small>${b.hora}</small>` : ""}</div>`; });
+  (l.lista || []).forEach((x, k) => { h += `<div class="ck" data-k="${k}" style="top:${(l.lista_y || 720) + k * 136}px"><i>✓</i>${em(x)}</div>`; });
+  $("dentro").innerHTML = h;
+  $("sello").textContent = l.sello || ""; $("sello").style.display = l.sello ? "block" : "none";
+}
+
+function dibujar(t) {
+  fondoP.then((f) => f.frame(t * 1000 * 0.6));
+  copos.forEach((c) => { const y = (c.y + t * c.v) % 1960 - 20; c.el.style.transform = `translate(${c.x + Math.sin(t * 0.8 + c.w) * 18}px, ${y}px)`; });
+  const i = lineaEn(t), l = L[i], dt = t - l.inicio, esc = l.escena || (i === 0 ? "intro" : "dia");
+  // Ventanitas ya abiertas en el calendario
+  const abiertos = dias.filter((d) => t >= d.inicio + 0.9).map((d) => d.dia);
+  ORDEN.forEach((n, k) => {
+    const c = celdas[n], ab = abiertos.includes(n);
+    c.el.classList.toggle("abierta", ab);
+    if (ab) { const d = dias.find((x) => x.dia === n); c.el.querySelector(".in").textContent = d.emoji || ""; }
+    // Entrada escalonada del calendario
+    const p = eb((t - 0.15 - k * 0.035) / 0.4);
+    c.el.style.transform = `scale(${0.4 + 0.6 * p})`; c.el.style.opacity = cl(p * 2);
+  });
+  const enDia = esc === "dia", enCierre = esc === "cierre";
+  $("cab").style.opacity = (enCierre || enDia) ? 0 : 1;
+  $("cab").querySelector(".s").style.opacity = esc === "intro" ? eo((dt - l.duracion * 0.45) / 0.4) : 1;
+  $("cab").querySelector(".t").style.transform = esc === "intro" ? `translateY(${(1 - eo(dt / 0.5)) * 60}px)` : "none";
+  $("cal").style.opacity = enCierre ? 0.05 : (enDia ? 0.16 : 1);
+  $("pie").style.opacity = esc === "intro" ? eo((dt - 0.9) / 0.4) : 0;
+  $("escena").style.display = enDia ? "block" : "none";
+  if (enDia) {
+    if (armado !== i) { armarDia(l); armado = i; }
+    // 1) la ventanita crece desde su celda del calendario
+    const c = celdas[l.dia] || { x: 0, y: 0 };
+    const z = eo(dt / 0.5), cx = 80 + c.x, cy = 690 + c.y;
+    const sx = CW / CAJA.w + (1 - CW / CAJA.w) * z, sy = CH / CAJA.h + (1 - CH / CAJA.h) * z;
+    $("caja").style.transform = `translate(${(cx - CAJA.x) * (1 - z)}px, ${(cy - CAJA.y) * (1 - z)}px) scale(${sx}, ${sy})`;
+    // 2) se abre (bisagra a la izquierda)
+    const ap = eo((dt - (l.abre ?? 0.55)) / 0.6);
+    $("puerta").style.transform = `rotateY(${-112 * ap}deg)`;
+    $("puerta").style.opacity = ap > 0.98 ? 0 : 1;
+    $("puerta").querySelector(".num").style.transform = `scale(${1 + 0.06 * Math.sin(cl(dt / 0.5) * Math.PI)})`;
+    // 3) el contenido aparece después de abrir
+    const t0 = (l.abre ?? 0.55) + 0.35, resto = Math.max(0.6, l.duracion - t0 - 0.3);
+    const dd = $("dentro");
+    [".dia", ".emo", ".tit", ".sub"].forEach((q, k) => { const e = dd.querySelector(q); if (!e) return;
+      const p = eo((dt - t0 - k * 0.12) / 0.4); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 40}px)` + (q === ".emo" ? ` scale(${0.6 + 0.4 * eb((dt - t0) / 0.5)})` : ""); });
+    const items = [...dd.querySelectorAll(".bur, .ck")];
+    items.forEach((e, k) => { const f = l.tiempos ? l.tiempos[k] : (0.25 + 0.6 * (k + 0.5) / items.length);
+      const p = eb((dt - t0 - f * resto) / 0.35); e.style.opacity = cl(p * 2); e.style.transform = `scale(${0.7 + 0.3 * p})`;
+      e.style.transformOrigin = e.classList.contains("der") ? "100% 100%" : "0 100%"; });
+    if (l.sello) { const p = cl((dt - l.duracion * (l.sello_frac ?? 0.72)) / 0.18);
+      $("sello").style.opacity = p > 0 ? 1 : 0; $("sello").style.transform = `translateX(-50%) rotate(-8deg) scale(${2.2 - 1.2 * eo(p)})`; }
+  }
+  $("cie").style.display = enCierre ? "flex" : "none";
+  if (enCierre) { $("cie").querySelector(".f").innerHTML = em(l.frase);
+    const p = eo(dt / 0.45); $("cie").style.opacity = p; $("cie").querySelector(".f").style.transform = `translateY(${(1 - p) * 50}px)`;
+    $("cie").querySelector(".wa").style.transform = `scale(${0.6 + 0.4 * eb((dt - 0.5) / 0.4)})`; $("cie").querySelector(".wa").style.opacity = cl((dt - 0.5) / 0.2); }
+}
+await fondoP;
+await document.fonts.ready;
+window.__seek = async (t) => { dibujar(t); await fondoP; };
+window.__ready = true;
+</script>
+</body></html>

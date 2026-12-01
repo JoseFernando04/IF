@@ -265,9 +265,11 @@ piezas:
   pieza: reel-B-trailer-conteo-inventario
   tipo: reel
   tema: Tráiler - El conteo de inventario
-  estado: pendiente
-  redes: []
-  fecha: null
+  estado: publicado
+  redes:
+  - ig
+  - tt
+  fecha: '2026-11-30'
 - dia: '2026-11-12'
   pieza: reel-C-texto-diminuto-horas
   tipo: reel
@@ -497,9 +499,11 @@ piezas:
   pieza: reel-A-servilleta-sistema-inventario
   tipo: reel
   tema: ¿Cómo funciona un sistema de inventario?
-  estado: pendiente
-  redes: []
-  fecha: null
+  estado: publicado
+  redes:
+  - ig
+  - tt
+  fecha: '2026-11-27'
 - dia: '2026-11-19'
   pieza: reel-B-objeto-pagina-web-gratis
   tipo: reel
@@ -559,9 +563,11 @@ piezas:
   pieza: reel-C-nombra-telefono-descompuesto
   tipo: reel
   tema: Nombrá el problema - el teléfono descompuesto del negocio
-  estado: pendiente
-  redes: []
-  fecha: null
+  estado: publicado
+  redes:
+  - ig
+  - tt
+  fecha: '2026-11-29'
 - dia: '2026-11-22'
   pieza: post-1-documental-pagina-web-senales
   tipo: post
@@ -573,16 +579,20 @@ piezas:
   pieza: post-2-infografia-agente-whatsapp
   tipo: post
   tema: Qué hace un agente de IA en tu WhatsApp mientras vos dormís 🤖📲
-  estado: pendiente
-  redes: []
-  fecha: null
+  estado: publicado
+  redes:
+  - ig
+  - tt
+  fecha: '2026-11-27'
 - dia: '2026-11-22'
   pieza: post-3-recibo-oferta-fin-de-mes
   tipo: post
   tema: El ticket de una oferta de fin de mes sin inventario al día 🧾🔥
-  estado: pendiente
-  redes: []
-  fecha: null
+  estado: publicado
+  redes:
+  - ig
+  - tt
+  fecha: '2026-11-28'
 - dia: '2026-11-22'
   pieza: reel-A-tierlist-donde-vive-el-inventario
   tipo: reel
@@ -773,6 +783,48 @@ piezas:
   pieza: reel-C-respondiendo-likes
   tipo: reel
   tema: Respondiendo - ¿vale la pena publicar si nadie le da like?
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: post-1-checklist-google-diciembre
+  tipo: post
+  tema: 'Arrancó diciembre: revisá esto antes de que un cliente te busque en Google 🔎🎄'
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: post-2-infografia-recordatorio-de-pago
+  tipo: post
+  tema: 'Cobrar sin sentirte cobrador: así funciona un recordatorio de pago automático 💸📲'
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: post-3-diccionario-vol7-cierre-de-mes
+  tipo: post
+  tema: 'Diccionario del dueño de pyme, vol. 7: edición cierre de mes 📖🧮'
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: reel-A-adviento-whatsapp
+  tipo: reel
+  tema: El calendario de adviento de tu WhatsApp
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: reel-B-salidas-diciembre
+  tipo: reel
+  tema: Tablero de salidas - diciembre
+  estado: pendiente
+  redes: []
+  fecha: null
+- dia: '2026-11-30'
+  pieza: reel-C-trailer-el-silencio
+  tipo: reel
+  tema: Tráiler - El silencio
   estado: pendiente
   redes: []
   fecha: null

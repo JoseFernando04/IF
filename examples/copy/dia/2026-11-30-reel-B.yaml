@@ -1,0 +1,71 @@
+# Reel B · «Tablero de salidas: diciembre» (FORMATO NUEVO `salidas`, plantilla templates/video/salidas/reel.html desde 2026-11-30).
+# Tendencia: situación con la que todos se identifican + estética reconocible (tablero de aeropuerto con letras que giran),
+# corto y satisfactorio. Pilar: soluciones (sistema de inventario). Palabra buscada: «sistema de inventario».
+# Las horas del tablero son decorativas (no son datos de nadie).
+formato: salidas
+titulo: Tablero de salidas - diciembre
+audio: assets/voice/elevenlabs/2026-11-30-reel-B.mp3
+salida: data/dias/2026-11-30/reel-B
+musica: digital-lemonade
+musica_db: -23
+whatsapp: "+502 3808 9808"
+etiqueta: "AEROPUERTO DEL NEGOCIO"
+titulo_tablero: "Salidas · *diciembre*"
+pase:
+  - ["PASAJERO", "Tu negocio"]
+  - ["VUELO", "Inventario *al día*"]
+  - ["SALIDA", "Antes de diciembre"]
+  - ["PUERTA", "WhatsApp"]
+caption: >-
+  ✈️ Atención, pasajeros: el vuelo «diciembre» ya está en pista.
+  En temporada alta no se pierde la venta por falta de clientes, se pierde por no saber qué hay en la bodega: el pedido que se queda esperando, el conteo que no cuadra, el cliente que se cansa y compra en otro lado.
+  Un sistema de inventario te dice qué tenés, qué se está acabando y qué conviene pedir, sin contar caja por caja.
+  ¿Cuál de estos vuelos ya se te demoró este año? 👇 Para abordar el que sale a tiempo, escribinos al WhatsApp +502 3808 9808.
+hashtags: [SistemaDeInventario, ControlDeInventario, Diciembre, PymesGuatemala, NegociosGT]
+lineas:
+  - texto: Tablero de salidas. Diciembre.
+    escena: intro
+    sfx: [[0.05, whoosh], [0.2, tick], [0.3, tick], [0.4, tick]]
+  - texto: Vuelo pedido grande. Demorado. Nadie sabe si hay producto.
+    escena: vuelo
+    vuelo: "PEDIDO GRANDE"
+    hora: "08:15"
+    estado: demorado
+    cambio: 0.3
+    nota: "Nadie sabe / *si hay producto.*"
+    nota_frac: 0.5
+    sfx: [[0.03, tick], [0.1, tick], [0.18, tick], [0.3, thud], [0.5, whoosh]]
+  - texto: Vuelo conteo de bodega. Cancelado. Se contó a mano y no cuadró.
+    escena: vuelo
+    vuelo: "CONTEO DE BODEGA"
+    hora: "09:40"
+    estado: cancelado
+    cambio: 0.33
+    nota: "Se contó a mano / *y no cuadró.*"
+    nota_frac: 0.5
+    sfx: [[0.03, tick], [0.1, tick], [0.18, tick], [0.33, thud], [0.5, whoosh]]
+  - texto: Vuelo cliente frecuente. Ya abordó. En otra tienda.
+    escena: vuelo
+    vuelo: "CLIENTE FRECUENTE"
+    hora: "11:05"
+    estado: abordo
+    cambio: 0.45
+    nota_eti: "ABORDÓ"
+    nota: "…pero *en otra tienda.*"
+    nota_frac: 0.62
+    sfx: [[0.03, tick], [0.1, tick], [0.18, tick], [0.45, thud], [0.62, whoosh]]
+  - texto: Y hay uno que sale puntual. Un sistema de inventario que te dice qué hay, qué falta y qué pedir.
+    escena: vuelo
+    oro: true
+    vuelo: "SISTEMA INVENTARIO"
+    hora: "AHORA"
+    nota_eti: "SALE PUNTUAL · TE DICE"
+    nota: "Un sistema / de *inventario.*"
+    nota_frac: 0.3
+    chips: ["Qué hay", "Qué falta", "Qué pedir"]
+    chip_paso: 0.75
+    sfx: [[0.03, tick], [0.1, tick], [0.18, tick], [0.3, cierre], [0.62, pop], [0.75, pop], [0.88, pop]]
+  - texto: Abordá antes de diciembre. Escribinos.
+    escena: cierre
+    frase: "Abordá antes / *de diciembre.*"
+    sfx: [[0.05, whoosh], [0.5, pop]]

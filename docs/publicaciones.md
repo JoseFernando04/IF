@@ -2,7 +2,7 @@
 
 Se genera sola con `tools/publicaciones.py` a partir de `docs/publicaciones.yaml`. No editar a mano.
 
-**40 publicadas · 39 pendientes · 19 descartadas**
+**45 publicadas · 40 pendientes · 19 descartadas**
 
 | Día | Pieza | Tema | Estado | Redes | Subido |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Se genera sola con `tools/publicaciones.py` a partir de `docs/publicaciones.yaml
 | 2026-11-12 | post-2-checklist-fin-de-ano | 5 cosas para dejar en orden antes de que se acabe el año ✅ | ✅ publicado | Instagram, TikTok | 2026-11-16 |
 | 2026-11-12 | post-3-frase-escuchar | Lo que todo dueño piensa antes de que le vendan un sistema 🤔 | ⏳ pendiente |  |  |
 | 2026-11-12 | reel-A-decilo-ya-te-deposito | Decilo así - cuando te dicen «ya te deposito» | ✅ publicado | Instagram, TikTok | 2026-11-17 |
-| 2026-11-12 | reel-B-trailer-conteo-inventario | Tráiler - El conteo de inventario | ⏳ pendiente |  |  |
+| 2026-11-12 | reel-B-trailer-conteo-inventario | Tráiler - El conteo de inventario | ✅ publicado | Instagram, TikTok | 2026-11-30 |
 | 2026-11-12 | reel-C-texto-diminuto-horas | Texto diminuto - no necesita trabajar más horas | ✖️ descartado |  |  |
 | 2026-11-15 | post-1-este-o-este-ventas | ¿A o B? Así sabés cuánto vendiste hoy 💸 | ✖️ descartado |  |  |
 | 2026-11-15 | post-2-infografia-herramientas | Nunca más «¿alguien vio el taladro?» 🔧 Así se controla cada herramienta | ✖️ descartado |  |  |
@@ -65,7 +65,7 @@ Se genera sola con `tools/publicaciones.py` a partir de `docs/publicaciones.yaml
 | 2026-11-19 | post-1-recibo-conteo-fin-de-ano | El ticket del conteo de inventario de fin de año que nadie quiere pagar 🧾📦 | ✅ publicado | Instagram, TikTok | 2026-11-23 |
 | 2026-11-19 | post-2-este-o-este-catalogo | ¿A o B? Cuando un cliente te pide precios por WhatsApp, ¿qué le mandás? 📲 | ✅ publicado | Instagram, TikTok | 2026-11-22 |
 | 2026-11-19 | post-3-infografia-resenas-google | Cómo conseguir más reseñas en Google sin rogarle a nadie ⭐ | ✖️ descartado |  |  |
-| 2026-11-19 | reel-A-servilleta-sistema-inventario | ¿Cómo funciona un sistema de inventario? | ⏳ pendiente |  |  |
+| 2026-11-19 | reel-A-servilleta-sistema-inventario | ¿Cómo funciona un sistema de inventario? | ✅ publicado | Instagram, TikTok | 2026-11-27 |
 | 2026-11-19 | reel-B-objeto-pagina-web-gratis | Confesiones de una página web gratis | ⏳ pendiente |  |  |
 | 2026-11-19 | reel-C-mito-cobrar-whatsapp | Dos mitos de cobrar por WhatsApp | ⏳ pendiente |  |  |
 | 2026-11-20 | post-1-checklist-whatsapp-diciembre | 4 cosas para dejar listas en tu WhatsApp antes de diciembre 🎄📲 | ✅ publicado | Instagram, TikTok | 2026-11-25 |
@@ -73,10 +73,10 @@ Se genera sola con `tools/publicaciones.py` a partir de `docs/publicaciones.yaml
 | 2026-11-20 | post-3-diccionario-vol5-diciembre | Diccionario del dueño de pyme, vol. 5: edición diciembre 📖🎄 | ⏳ pendiente |  |  |
 | 2026-11-20 | reel-A-errores-perfil-sin-vida | Encontrá los 3 errores - el perfil que pierde clientes | ⏳ pendiente |  |  |
 | 2026-11-20 | reel-B-undia-vendedor-de-ruta | Un día en la vida de un vendedor de ruta | ✅ publicado | Instagram, TikTok | 2026-11-26 |
-| 2026-11-20 | reel-C-nombra-telefono-descompuesto | Nombrá el problema - el teléfono descompuesto del negocio | ⏳ pendiente |  |  |
+| 2026-11-20 | reel-C-nombra-telefono-descompuesto | Nombrá el problema - el teléfono descompuesto del negocio | ✅ publicado | Instagram, TikTok | 2026-11-29 |
 | 2026-11-22 | post-1-documental-pagina-web-senales | 7 señales de que tu página web espanta clientes (la 4 es la más común) 🌐 | ⏳ pendiente |  |  |
-| 2026-11-22 | post-2-infografia-agente-whatsapp | Qué hace un agente de IA en tu WhatsApp mientras vos dormís 🤖📲 | ⏳ pendiente |  |  |
-| 2026-11-22 | post-3-recibo-oferta-fin-de-mes | El ticket de una oferta de fin de mes sin inventario al día 🧾🔥 | ⏳ pendiente |  |  |
+| 2026-11-22 | post-2-infografia-agente-whatsapp | Qué hace un agente de IA en tu WhatsApp mientras vos dormís 🤖📲 | ✅ publicado | Instagram, TikTok | 2026-11-27 |
+| 2026-11-22 | post-3-recibo-oferta-fin-de-mes | El ticket de una oferta de fin de mes sin inventario al día 🧾🔥 | ✅ publicado | Instagram, TikTok | 2026-11-28 |
 | 2026-11-22 | reel-A-tierlist-donde-vive-el-inventario | Tier list - dónde vive el inventario de tu negocio | ⏳ pendiente |  |  |
 | 2026-11-22 | reel-B-resumen-tu-negocio-2026 | Tu negocio en resumen 2026 | ⏳ pendiente |  |  |
 | 2026-11-22 | reel-C-decilo-lo-voy-a-pensar | Decilo así - cuando te dicen «lo voy a pensar» | ⏳ pendiente |  |  |
@@ -104,3 +104,9 @@ Se genera sola con `tools/publicaciones.py` a partir de `docs/publicaciones.yaml
 | 2026-11-26 | reel-A-carrito-black-friday | Tu carrito del Black Friday (versión dueño de negocio) | ✖️ descartado |  |  |
 | 2026-11-26 | reel-B-notas-lista-del-lunes | La lista de pendientes del lunes después del Black Friday | ✖️ descartado |  |  |
 | 2026-11-26 | reel-C-respondiendo-likes | Respondiendo - ¿vale la pena publicar si nadie le da like? | ⏳ pendiente |  |  |
+| 2026-11-30 | post-1-checklist-google-diciembre | Arrancó diciembre: revisá esto antes de que un cliente te busque en Google 🔎🎄 | ⏳ pendiente |  |  |
+| 2026-11-30 | post-2-infografia-recordatorio-de-pago | Cobrar sin sentirte cobrador: así funciona un recordatorio de pago automático 💸📲 | ⏳ pendiente |  |  |
+| 2026-11-30 | post-3-diccionario-vol7-cierre-de-mes | Diccionario del dueño de pyme, vol. 7: edición cierre de mes 📖🧮 | ⏳ pendiente |  |  |
+| 2026-11-30 | reel-A-adviento-whatsapp | El calendario de adviento de tu WhatsApp | ⏳ pendiente |  |  |
+| 2026-11-30 | reel-B-salidas-diciembre | Tablero de salidas - diciembre | ⏳ pendiente |  |  |
+| 2026-11-30 | reel-C-trailer-el-silencio | Tráiler - El silencio | ⏳ pendiente |  |  |

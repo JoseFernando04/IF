@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Brico"; src: url("__FONTS__/BricolageGrotesque.ttf"); font-weight: 200 800; }
+@font-face { font-family: "Tight"; src: url("__FONTS__/InterTight.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("__FONTS__/JetBrainsMono.ttf"); }
+@font-face { font-family: "Serif"; src: url("__FONTS__/InstrumentSerif-Italic.ttf"); }
+/* Tablero de salidas: tablero de aeropuerto con letras que giran (split-flap). Cada línea «vuelo» llena una fila
+   (nombre letra por letra) y su estado gira de A TIEMPO a DEMORADO / CANCELADO / ABORDÓ; una tarjeta abajo dice el
+   porqué. La última fila (dorada) sale a tiempo = la solución. Escenas: intro (primera línea), vuelo, cierre (pase de abordar). */
+:root { --verde: #0a1410; --verde2: #13241c; --verde3: #1d362b; --oro: #f0c419; --marfil: #fefcf3; --gris: #9fb3a8; --rojo: #ff5a4a; --ambar: #ffb020; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050a07; font-family: "Tight"; color: var(--marfil); }
+#fondo { position: absolute; inset: 0; opacity: .9; }
+#cab { position: absolute; left: 50px; right: 50px; top: 110px; height: 170px; z-index: 3; display: flex; align-items: center; gap: 30px; }
+#cab .av { width: 130px; height: 130px; border-radius: 24px; background: var(--oro); color: var(--verde); display: grid; place-items: center; font-size: 84px; }
+#cab .tx { flex: 1; }
+#cab .k { font: 700 28px "Mono"; letter-spacing: 7px; color: var(--gris); }
+#cab .t { font: 800 84px/1 "Brico"; white-space: nowrap; letter-spacing: -3px; margin-top: 6px; }
+#cab .t em { font: 400 1.1em/1 "Serif"; letter-spacing: 0; color: var(--oro); }
+#cab .reloj { font: 700 64px "Mono"; color: var(--oro); }
+#tab { position: absolute; left: 40px; right: 40px; top: 320px; height: 1066px; z-index: 2; background: #0c130f; border-radius: 30px;
+  box-shadow: inset 0 0 0 4px #1d362b, 0 30px 80px #000a; padding: 24px 30px; box-sizing: border-box; }
+#tab .col { display: flex; justify-content: space-between; font: 700 24px "Mono"; letter-spacing: 6px; color: var(--gris); padding: 10px 14px 18px; border-bottom: 3px solid #1d362b; }
+.fila { position: relative; height: 236px; padding: 22px 14px 0; box-sizing: border-box; border-bottom: 3px solid #16241c; }
+.fila .barra { position: absolute; left: -30px; top: 24px; bottom: 24px; width: 12px; border-radius: 6px; background: var(--oro); opacity: 0; }
+.fila.oro { background: linear-gradient(90deg, #f0c41922, transparent); }
+.fl { display: flex; gap: 6px; }
+.c { position: relative; width: 44px; height: 76px; border-radius: 8px; background: #1a221d; display: grid; place-items: center; overflow: hidden;
+  font: 700 54px/1 "Mono"; color: var(--marfil); box-shadow: inset 0 -3px 0 #0006; }
+.c:after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: #050a07; }
+.c.gira { color: #c9d4cc; }
+.n2 { display: flex; align-items: center; gap: 24px; margin-top: 18px; }
+.hora .c { width: 38px; height: 62px; font-size: 42px; background: #141b17; color: var(--gris); }
+.est .c { width: 46px; height: 76px; }
+.est.demorado .c { color: var(--ambar); } .est.cancelado .c { color: var(--rojo); } .est.abordo .c { color: #8fa39a; }
+.est.atiempo .c { color: #7be38a; } .fila.oro .est.atiempo .c { color: var(--oro); }
+.lbl { font: 700 22px "Mono"; letter-spacing: 4px; color: var(--gris); width: 110px; }
+/* Tarjeta del porqué */
+#nota { position: absolute; left: 60px; right: 60px; top: 1420px; min-height: 330px; z-index: 4; border-radius: 34px; background: var(--marfil); color: var(--verde);
+  padding: 44px 50px; box-sizing: border-box; box-shadow: 0 16px 0 #0005; }
+#nota.oro { background: var(--oro); }
+#nota .k { font: 700 26px "Mono"; letter-spacing: 6px; color: #5b6b62; }
+#nota.oro .k { color: var(--verde3); }
+#nota .t { font: 800 80px/1 "Brico"; letter-spacing: -2px; margin-top: 20px; }
+#nota .t em { font: 400 1.1em/1 "Serif"; letter-spacing: 0; color: #2f6b4c; }
+#nota .chips { display: flex; gap: 18px; margin-top: 30px; }
+#nota .chips b { padding: 18px 28px; border-radius: 999px; background: var(--verde); color: var(--oro); font: 800 44px "Tight"; }
+/* Pase de abordar */
+#pase { position: absolute; left: 80px; right: 80px; top: 420px; height: 1220px; z-index: 8; border-radius: 40px; background: var(--marfil); color: var(--verde); overflow: hidden; box-shadow: 0 40px 100px #000c; }
+#pase .top { background: var(--oro); padding: 50px 56px; }
+#pase .top .k { font: 700 28px "Mono"; letter-spacing: 7px; }
+#pase .top .t { font: 800 108px/0.95 "Brico"; letter-spacing: -3px; margin-top: 16px; }
+#pase .top .t em { font: 400 1.1em/1 "Serif"; letter-spacing: 0; }
+#pase .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 30px; padding: 56px; }
+#pase .datos div small { display: block; font: 700 24px "Mono"; letter-spacing: 5px; color: #7b7f77; }
+#pase .datos div b { display: block; font: 800 52px/1.05 "Brico"; margin-top: 10px; }
+#pase .corte { margin: 0 40px; border-top: 6px dashed #0a141033; }
+#pase .wa { margin: 50px 56px 0; padding: 30px; border-radius: 999px; background: var(--verde); color: var(--oro); text-align: center; font: 800 56px "Brico"; }
+#pase img { position: absolute; right: 56px; bottom: 50px; width: 150px; }
+#pase .cod { position: absolute; left: 56px; bottom: 56px; height: 90px; width: 520px;
+  background: repeating-linear-gradient(90deg, #0a1410 0 6px, transparent 6px 10px, #0a1410 10px 12px, transparent 12px 20px, #0a1410 20px 28px, transparent 28px 32px); }
+</style></head>
+<body>
+<div id="fondo"></div>
+<div id="cab"><div class="av">✈️</div><div class="tx"><div class="k"></div><div class="t"></div></div></div>
+<div id="tab"><div class="col"><span>VUELO</span><span>ESTADO</span></div><div id="filas"></div></div>
+<div id="nota"><div class="k"></div><div class="t"></div><div class="chips"></div></div>
+<div id="pase"><div class="top"><div class="k">PASE DE ABORDAR</div><div class="t"></div></div>
+  <div class="datos"></div><div class="corte"></div><div class="wa"></div><div class="cod"></div><img src="__LOGO_OSCURO__"></div>
+<script type="module">
+import { fondo } from "__SHARED__/fondos.js";
+const R = __DATOS__;
+window.__ready = false;
+const L = R.lineas, $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const eb = (x) => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const em = (s) => (s || "").replace(/\s*\/\s*/g, "<br>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const fondoP = fondo($("fondo"), "puntos", { back: "#050a07", fill: "#13241c", size: 2.5, gap: 34 });
+const ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789";
+const ANCHO = 18, AEST = 9;
+const vuelos = L.filter((l) => l.escena === "vuelo");
+const EST = { atiempo: "A TIEMPO", demorado: "DEMORADO", cancelado: "CANCELADO", abordo: "ABORDÓ" };
+
+// Filas (4) con sus celdas
+const filas = vuelos.map((v, k) => {
+  const f = document.createElement("div"); f.className = "fila" + (v.oro ? " oro" : "");
+  const celdas = (n, cls) => `<div class="fl ${cls}">${"<div class='c'></div>".repeat(n)}</div>`;
+  f.innerHTML = `<div class="barra"></div>${celdas(ANCHO, "nom")}<div class="n2"><span class="lbl">SALE</span>${celdas(5, "hora")}<span style="flex:1"></span>${celdas(AEST, "est")}</div>`;
+  $("filas").appendChild(f);
+  return { el: f, v, nom: [...f.querySelectorAll(".nom .c")], hora: [...f.querySelectorAll(".hora .c")], est: [...f.querySelectorAll(".est .c")], estEl: f.querySelector(".est") };
+});
+$("cab").querySelector(".k").textContent = R.etiqueta || "AEROPUERTO DEL NEGOCIO";
+$("cab").querySelector(".t").innerHTML = em(R.titulo_tablero);
+
+
+// Letra que gira: antes de asentarse muestra letras al azar (determinista por cuadro)
+function girar(celdas, texto, t0, t, ancho) {
+  const s = (texto || "").toUpperCase().padEnd(ancho, " ").slice(0, ancho);
+  celdas.forEach((c, k) => {
+    const fin = t0 + 0.25 + k * 0.035;
+    if (t < t0) { c.textContent = ""; c.classList.remove("gira"); return; }
+    if (t >= fin || s[k] === " " && t >= t0 + k * 0.035) { c.textContent = s[k] === " " ? "" : s[k]; c.classList.remove("gira"); return; }
+    const q = Math.floor(t * 30) + k * 7; c.textContent = ABC[q % ABC.length]; c.classList.add("gira");
+  });
+}
+const lineaEn = (t) => { let k = 0; L.forEach((l, i) => { if (t >= l.inicio - 0.05) k = i; }); return k; };
+
+function dibujar(t) {
+  fondoP.then((f) => f.frame(t * 1000));
+  const i = lineaEn(t), l = L[i], dt = t - l.inicio, esc = l.escena || (i === 0 ? "intro" : "vuelo");
+  // Cabecera: entra con la primera línea
+  const pc = eo((t - L[0].inicio) / 0.5);
+  $("cab").style.opacity = pc; $("cab").style.transform = `translateY(${(1 - pc) * -40}px)`;
+  $("tab").style.opacity = esc === "cierre" ? 0.15 : eo((t - L[0].inicio - 0.2) / 0.5);
+  filas.forEach((F, k) => {
+    const v = F.v, t0 = v.inicio + 0.05;
+    girar(F.nom, v.vuelo, t0, t, ANCHO);
+    girar(F.hora, v.hora, t0 + 0.15, t, 5);
+    // Estado: A TIEMPO al aparecer, y gira al nuevo estado en su fracción
+    const cambio = v.inicio + v.duracion * (v.cambio ?? 0.35);
+    const nuevo = v.estado || "atiempo";
+    if (t < cambio || nuevo === "atiempo") { girar(F.est, EST.atiempo, t0 + 0.2, t, AEST); F.estEl.className = "fl est atiempo"; }
+    else { girar(F.est, EST[nuevo], cambio, t, AEST); F.estEl.className = "fl est " + (t >= cambio + 0.3 ? nuevo : "atiempo"); }
+    const activa = esc === "vuelo" && l === v;
+    F.el.querySelector(".barra").style.opacity = activa ? 1 : 0;
+    F.el.style.opacity = t < v.inicio ? 1 : (activa || esc === "intro" ? 1 : 0.55);
+  });
+  // Tarjeta del porqué
+  const enV = esc === "vuelo" && l.nota;
+  $("nota").style.display = enV ? "block" : "none";
+  if (enV) {
+    const t1 = l.duracion * (l.nota_frac ?? 0.4), p = eb((dt - t1) / 0.4);
+    $("nota").className = l.oro ? "oro" : "";
+    $("nota").querySelector(".k").textContent = l.nota_eti || "MOTIVO";
+    $("nota").querySelector(".t").innerHTML = em(l.nota);
+    const ch = $("nota").querySelector(".chips");
+    ch.innerHTML = (l.chips || []).map((c) => `<b>${c}</b>`).join("");
+    [...ch.children].forEach((b, k) => { const q = eb((dt - t1 - 0.4 - k * (l.chip_paso ?? 0.6)) / 0.3); b.style.opacity = cl(q * 2); b.style.transform = `scale(${0.6 + 0.4 * q})`; });
+    $("nota").style.opacity = cl(p * 2); $("nota").style.transform = `translateY(${(1 - p) * 120}px)`;
+  }
+  // Pase de abordar
+  $("pase").style.display = esc === "cierre" ? "block" : "none";
+  if (esc === "cierre") {
+    $("pase").querySelector(".top .t").innerHTML = em(l.frase);
+    $("pase").querySelector(".datos").innerHTML = (R.pase || []).map(([k, v]) => `<div><small>${k}</small><b>${em(v)}</b></div>`).join("");
+    $("pase").querySelector(".wa").textContent = "WhatsApp " + R.whatsapp;
+    const p = eo(dt / 0.5); $("pase").style.transform = `translateY(${(1 - p) * 900}px) rotate(${(1 - p) * 6}deg)`;
+  }
+}
+await fondoP;
+await document.fonts.ready;
+window.__seek = async (t) => { dibujar(t); await fondoP; };
+window.__ready = true;
+</script>
+</body></html>

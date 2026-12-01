@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import unicodedata
@@ -15,8 +16,10 @@ def transcribir(files: list[Path], model: str = "medium") -> dict[str, dict]:
     python = ROOT / load_config().settings["tts"]["chatterbox"]["python"]
     worker = Path(__file__).with_name("whisper_worker.py")
     job = {"files": [str(f) for f in files], "model": model, "language": "es"}
+    # UTF-8 forzado en el proceso hijo: los avisos de Windows (cp1252) en stderr rompían la lectura.
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     r = subprocess.run([str(python), str(worker)], input=json.dumps(job), capture_output=True,
-                       text=True, encoding="utf-8", check=True)
+                       text=True, encoding="utf-8", errors="replace", check=True, env=env)
     return json.loads(r.stdout)
 
 

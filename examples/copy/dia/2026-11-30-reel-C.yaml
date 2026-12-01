@@ -1,0 +1,57 @@
+# Reel C · Tráiler de película (`trailer`, último uso 2026-11-12) → contenido para redes.
+# Humor con un dolor real: la cuenta del negocio que no publica nada en temporada alta. Voz grave, como tráiler.
+# Pilar: soluciones (presencia digital · contenido para redes). Foto: assets/photos/pasillo-tienda.jpg (Unsplash).
+formato: trailer
+titulo: Tráiler - El silencio
+audio: assets/voice/elevenlabs/2026-11-30-reel-C.mp3
+salida: data/dias/2026-11-30/reel-C
+musica: inspired
+musica_db: -18
+whatsapp: "+502 3808 9808"
+foto: pasillo-tienda.jpg
+pre_titulo: "ESTE DICIEMBRE"
+pelicula: "El silencio"
+post_titulo: "…cuesta clientes."
+clasificacion: "CLASIFICACIÓN B<br>NO APTA PARA CUENTAS<br>SIN PUBLICAR"
+caption: >-
+  🎬 Basada en una cuenta real… la de casi todos los negocios en diciembre. 🍿
+  Cuando más gente busca dónde comprar, el perfil que no publica parece cerrado. Nadie lo dice, pero se nota: el cliente revisa tus redes antes de escribirte.
+  Si publicar cada semana es lo que siempre queda para «mañana», nosotros lo planeamos, lo diseñamos y te lo dejamos listo.
+  ¿Cuándo fue tu último post? Sé sincero 👇 Escribinos al WhatsApp +502 3808 9808 antes del estreno.
+  Foto: Sean Foster en Unsplash.
+hashtags: [ContenidoParaRedes, RedesSociales, MarketingDeContenidos, PymesGuatemala, NegociosGT]
+lineas:
+  - texto: Este diciembre, tu competencia publica todos los días.
+    rotulo: "Este *diciembre…* / tu competencia / publica *todos los días.*"
+    sfx: [[0.05, thud]]
+  - texto: Y vos… «mañana subo algo».
+    rotulo: "Y vos… / *«mañana subo algo».*"
+    golpe: true
+    sfx: [[0.0, whoosh]]
+  - texto: Una cuenta. Tres fotos viejas.
+    escena: foto
+    encuadre: [50, 80, 1.5]
+    leyenda: "Una cuenta. / *Tres fotos viejas.*"
+    golpe: true
+    sfx: [[0.0, thud], [0.5, tick]]
+  - texto: Y un último post que dice «¡feliz año!»… del año pasado.
+    rotulo: "Y un último post: / *«¡Feliz año!»* / …del año pasado."
+    golpe: true
+    sfx: [[0.0, whoosh], [0.8, thud]]
+  - texto: Este diciembre, el silencio… cuesta clientes.
+    escena: titulo
+    golpe: true
+    sfx: [[0.0, thud], [0.05, whoosh]]
+  - texto: Contenido para redes, hecho cada semana por nosotros.
+    rotulo: "Contenido para redes, / *hecho cada semana* / por nosotros."
+    chico: true
+    golpe: true
+    sfx: [[0.0, whoosh]]
+  - texto: Pronto, en tu negocio.
+    rotulo: "Pronto, / *en tu negocio.*"
+    sfx: [[0.1, thud]]
+  - texto: Escribinos.
+    escena: cierre
+    frase: "Escribinos / *antes del estreno.*"
+    golpe: true
+    sfx: [[0.0, thud]]

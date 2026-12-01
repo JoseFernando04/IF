@@ -1,0 +1,71 @@
+# Reel A · «El calendario de adviento de tu WhatsApp» (FORMATO NUEVO `adviento`, plantilla templates/video/adviento/reel.html desde 2026-11-30).
+# Tendencia: cuenta regresiva de diciembre + «abrí la ventanita» (sorpresa en cada día), corto y de temporada.
+# Pilar: soluciones (agente de IA en WhatsApp). Sin cifras: los días son del calendario, no datos de clientes.
+formato: adviento
+titulo: El calendario de adviento de tu WhatsApp
+audio: assets/voice/elevenlabs/2026-11-30-reel-A.mp3
+salida: data/dias/2026-11-30/reel-A
+musica: wholesome
+musica_db: -23
+whatsapp: "+502 3808 9808"
+etiqueta: "DICIEMBRE · EDICIÓN NEGOCIOS"
+titulo_intro: "Calendario / de *adviento*"
+sub_intro: "…y tu WhatsApp / *también trae uno.*"
+pie: "Abrí una ventanita *por día.*"
+cierre_sub: "Abrila antes del 24."
+caption: >-
+  🎄 Este calendario no trae chocolates. Trae mensajes sin contestar.
+  Diciembre es el mes en que más te escriben y menos tiempo tenés para responder. Lo que se queda sin respuesta un día de estos, casi nunca vuelve.
+  Un agente de IA en tu WhatsApp atiende a cualquier hora, responde lo de siempre, arma la cotización y te deja solo las conversaciones listas para cerrar.
+  ¿Qué ventanita ya abriste este año? 👇 Si querés abrir la del 24 desde hoy, escribinos al WhatsApp +502 3808 9808.
+hashtags: [BotDeWhatsApp, WhatsAppBusiness, Diciembre, PymesGuatemala, NegociosGT]
+lineas:
+  - texto: Diciembre trae calendario de adviento. Y tu WhatsApp también.
+    escena: intro
+    sfx: [[0.05, whoosh], [0.15, pop], [0.55, tick]]
+  - texto: "Día uno: los mensajes no paran y no hay quien conteste."
+    escena: dia
+    dia: 1
+    emoji: "📲"
+    titular: "Los mensajes / *no paran.*"
+    sub: "…y no hay quien conteste."
+    burbujas:
+      - {texto: "Buenas, ¿hay de este?", hora: "9:02", y: 690}
+      - {texto: "¿Precio por mayor?", hora: "9:05", y: 840}
+      - {texto: "¿Hola? 👋", hora: "9:31", y: 990}
+    sfx: [[0.02, whoosh], [0.2, paper], [0.45, pop], [0.6, pop], [0.78, pop]]
+  - texto: "Día ocho: el cliente que preguntó el precio a las once de la noche… le compró a otro."
+    escena: dia
+    dia: 8
+    emoji: "🌙"
+    titular: "Preguntó el precio / *a las 11 de la noche.*"
+    burbujas:
+      - {texto: "¿Cuánto cuesta este? Lo necesito para mañana", hora: "23:04", y: 700}
+    sello: "Le compró a otro"
+    sello_frac: 0.78
+    sfx: [[0.02, whoosh], [0.15, paper], [0.42, pop], [0.78, thud]]
+  - texto: "Día quince: «¿siguen abiertos?», «¿tienen envío?», «¿cuánto cuesta?»… otra vez."
+    escena: dia
+    dia: 15
+    emoji: "🔁"
+    titular: "Las mismas preguntas, / *otra vez.*"
+    burbujas:
+      - {texto: "¿Siguen abiertos?", y: 730}
+      - {texto: "¿Tienen envío?", y: 880}
+      - {texto: "¿Cuánto cuesta?", y: 1030}
+    tiempos: [0.1, 0.35, 0.6]
+    sfx: [[0.02, whoosh], [0.15, paper], [0.38, pop], [0.55, pop], [0.72, pop]]
+  - texto: "Día veinticuatro: un agente que contesta, cotiza y te pasa solo las ventas listas."
+    escena: dia
+    dia: 24
+    oro: true
+    emoji: "🎁"
+    titular: "Un agente que / *trabaja por vos.*"
+    lista: ["Contesta", "Cotiza", "Te pasa las ventas listas"]
+    lista_y: 700
+    tiempos: [0.2, 0.4, 0.62]
+    sfx: [[0.02, whoosh], [0.15, cierre], [0.42, tick], [0.58, tick], [0.78, pop]]
+  - texto: Abrí esa ventanita antes. Escribinos al WhatsApp.
+    escena: cierre
+    frase: "Abrí esa ventanita / *antes.*"
+    sfx: [[0.05, whoosh], [0.55, pop]]

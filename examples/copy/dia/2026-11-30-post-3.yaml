@@ -1,0 +1,34 @@
+# Post 3 · Diccionario del dueño de pyme, vol. 7: edición cierre de mes (carrusel de 5). Pilar: tips (con humor) → software para la operación.
+formato: diccionario
+salida: data/dias/2026-11-30/post-3
+titulo_tiktok: "Diccionario del dueño de pyme, vol. 7: edición cierre de mes 📖🧮"
+whatsapp: "+502 3808 9808"
+etiqueta: "DICCIONARIO DEL DUEÑO DE PYME · VOL. 7"
+titulo: "Edición <em>cierre de mes.</em>"
+bajada: "Las palabras que se oyen en un negocio el último día de noviembre. Deslizá →"
+entradas:
+  - palabra: "Ya casi cuadra"
+    fon: "/ya ca·si cua·dra/"
+    tipo: "LOC. OPTIMISTA"
+    def: "Estado en que la caja y el cuaderno no coinciden, pero se espera que mañana sí."
+    ej: "«Faltan unos centavitos nada más… y un recibo.»"
+    cura: "Un sistema de ventas que cuadra la caja solo, cada día."
+  - palabra: "El Excel de Juan"
+    fon: "/el éx·cel de juan/"
+    tipo: "S. INTOCABLE"
+    def: "Archivo que solo una persona entiende, con colores que solo esa persona sabe qué significan."
+    ej: "«No lo toqués, que se descuadra.»"
+    cura: "Un sistema a la medida que cualquiera del equipo entiende."
+  - palabra: "Lo vemos el lunes"
+    fon: "/lo ve·mos el lu·nes/"
+    tipo: "LOC. DE APLAZAMIENTO"
+    def: "Frase que convierte el cierre de este mes en el problema del mes que viene."
+    ej: "«Total, ya es diciembre.»"
+    cura: "Reportes listos al final del día, sin esperar a nadie."
+cierre: "¿Cuál se dice <em>en tu negocio</em>?"
+cierre_bajada: "Contanos en los comentarios. Las tres tienen cura: escribinos antes de cerrar el año."
+caption: >-
+  Último día del mes: el diccionario vino a cuadrar caja. 📖🧮
+  Deslizá y etiquetá a quien ya dijo «ya casi cuadra» hoy.
+  Si querés cerrar diciembre sin el Excel de Juan, escribinos al WhatsApp +502 3808 9808: hacemos el sistema que tu operación necesita.
+hashtags: [CierreDeMes, HumorEmprendedor, PymesGuatemala, DueñosDeNegocio, Chapines]
